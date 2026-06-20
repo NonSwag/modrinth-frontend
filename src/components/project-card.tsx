@@ -7,7 +7,6 @@ import {
 	Heart,
 	History,
 	Monitor,
-	Server,
 } from "lucide-react";
 import type { Project } from "@/lib/types";
 
