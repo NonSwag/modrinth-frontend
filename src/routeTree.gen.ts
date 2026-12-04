@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RecommendedRouteImport } from './routes/recommended'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UserNameRouteImport } from './routes/user.$name'
 import { Route as ProjectSlugRouteImport } from './routes/project.$slug'
 import { Route as OrganizationNameRouteImport } from './routes/organization.$name'
 import { Route as DiscoverCategoryRouteImport } from './routes/discover.$category'
 
+const RecommendedRoute = RecommendedRouteImport.update({
+  id: '/recommended',
+  path: '/recommended',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -43,6 +49,7 @@ const DiscoverCategoryRoute = DiscoverCategoryRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/recommended': typeof RecommendedRoute
   '/discover/$category': typeof DiscoverCategoryRoute
   '/organization/$name': typeof OrganizationNameRoute
   '/project/$slug': typeof ProjectSlugRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/recommended': typeof RecommendedRoute
   '/discover/$category': typeof DiscoverCategoryRoute
   '/organization/$name': typeof OrganizationNameRoute
   '/project/$slug': typeof ProjectSlugRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/recommended': typeof RecommendedRoute
   '/discover/$category': typeof DiscoverCategoryRoute
   '/organization/$name': typeof OrganizationNameRoute
   '/project/$slug': typeof ProjectSlugRoute
@@ -67,6 +76,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/recommended'
     | '/discover/$category'
     | '/organization/$name'
     | '/project/$slug'
@@ -74,6 +84,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/recommended'
     | '/discover/$category'
     | '/organization/$name'
     | '/project/$slug'
@@ -81,6 +92,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/recommended'
     | '/discover/$category'
     | '/organization/$name'
     | '/project/$slug'
@@ -89,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RecommendedRoute: typeof RecommendedRoute
   DiscoverCategoryRoute: typeof DiscoverCategoryRoute
   OrganizationNameRoute: typeof OrganizationNameRoute
   ProjectSlugRoute: typeof ProjectSlugRoute
@@ -97,6 +110,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/recommended': {
+      id: '/recommended'
+      path: '/recommended'
+      fullPath: '/recommended'
+      preLoaderRoute: typeof RecommendedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -137,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RecommendedRoute: RecommendedRoute,
   DiscoverCategoryRoute: DiscoverCategoryRoute,
   OrganizationNameRoute: OrganizationNameRoute,
   ProjectSlugRoute: ProjectSlugRoute,

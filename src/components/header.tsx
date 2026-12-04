@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Wrench } from "lucide-react";
+import { Sparkles, Wrench } from "lucide-react";
 
 const pages = [
 	{ name: "Mods", slug: "mod" },
@@ -35,6 +35,12 @@ export function Header() {
 						</Link>
 					);
 				})}
+				<Link
+					className={`inline-flex items-center gap-1 ${location.pathname === "/recommended" ? "underline" : ""}`}
+					to="/recommended"
+				>
+					<Sparkles className="size-4" /> Recommended Plugins
+				</Link>
 			</div>
 		</div>
 	);
